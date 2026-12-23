@@ -44,6 +44,15 @@
       return { id: g.room, main: i === 0, count: found.length, rows };
     }).filter((g) => g.count);
   });
+  // The channel whose viewers are at the top of the list, shown next to the search.
+  let list = $state();
+  let topId = $state('');
+  const top = $derived(groups.find((g) => g.id === topId) ?? groups[0]);
+  function onscroll() {
+    const above = [...list.querySelectorAll('h2')].findLast((h) => h.offsetTop <= list.scrollTop);
+    topId = above?.dataset.room ?? '';
+  }
+
   const official = $derived(data?.source === 'api');
   const own = $derived(store.login && store.main?.role === 'broadcaster');
   // What the list is based on, and what is missing from it.
@@ -51,18 +60,21 @@
 </script>
 
 <div class="top">
+  {#if top && (groups.length > 1 || !top.main)}
+    <span class="room"><Avatar room={store.known[top.id]} /><b>{store.known[top.id]?.name ?? '…'}</b></span>
+  {/if}
   <label class="field"><Search size={14} /><input bind:value={query} placeholder={t('search')} aria-label={t('search')} spellcheck="false"></label>
   <Tip text={about.map((key) => t(key)).join(' ').replaceAll('。 ', '。')}>
-    {#snippet children(props)}<span {...props} class="stat"><Users size={14} />{number(data?.total ?? 0)}</span>{/snippet}
+    {#snippet children(props)}<span {...props} class="stat"><Users size={14} />{number(top && !top.main ? top.count : data?.total ?? 0)}</span>{/snippet}
   </Tip>
 </div>
 
-<div class="list">
+<div class="list" bind:this={list} {onscroll}>
   {#each groups as g (g.id)}
-    {#if groups.length > 1 || !g.main}
-      <h2>
+    {#if !g.main}
+      <h2 data-room={g.id}>
         <Avatar room={store.known[g.id]} />{store.known[g.id]?.name ?? '…'}
-        <span class="stat">{#if g.main}<Users size={12} />{:else}<MessageCircle size={12} />{/if}{number(g.count)}</span>
+        <span class="stat"><MessageCircle size={12} />{number(g.count)}</span>
       </h2>
     {/if}
     {#each g.rows as v}
@@ -80,8 +92,10 @@
 <style>
   .top { display: flex; align-items: center; gap: 11px; padding: 9px 12px; }
   .field { flex: 1; }
-  .list { flex: 1; overflow-y: auto; padding-bottom: 8px; min-height: 0; margin-right: 7px; }
-  h2 { position: sticky; top: 0; display: flex; align-items: center; gap: 7px; padding: 5px 12px; background: var(--bg); font-size: 13px; font-weight: 600; }
+  .room { display: flex; align-items: center; gap: 7px; min-width: 0; max-width: 40%; }
+  .room b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; }
+  .list { position: relative; flex: 1; overflow-y: auto; padding-bottom: 8px; min-height: 0; margin-right: 7px; }
+  h2 { display: flex; align-items: center; gap: 7px; padding: 12px 12px 5px; font-size: 13px; font-weight: 600; }
   h2 .stat { font-weight: 400; }
   .person { display: flex; align-items: center; gap: 7px; height: 28px; padding: 0 14px 0 12px; content-visibility: auto; contain-intrinsic-height: 28px; }
   .person:hover { background: #8882; }
