@@ -1,0 +1,79 @@
+/* No animations, blurs or large shadows: they cost graphics time that belongs to
+   the game. */
+
+/* .app has the user's colors. .fixed (the settings page) keeps the defaults, so
+   that it stays readable whatever they are. */
+:root, .fixed { --bg: #141418; --text: #ededf0; color-scheme: dark; }
+:root, .app, .fixed {
+  --raised: color-mix(in srgb, var(--text) 9%, var(--bg));
+  --hover: color-mix(in srgb, var(--text) 15%, var(--bg));
+  --line: color-mix(in srgb, var(--text) 13%, var(--bg));
+  --muted: color-mix(in srgb, var(--text) 64%, var(--bg));
+  color: var(--text);
+}
+:root {
+  --accent: #a78bfa;
+  --live: #3ecf8e;
+  --off: #f0616d;
+  --busy: #f0b34a;
+  --ui-font: "Segoe UI Variable Text", "Segoe UI", var(--cjk-font, "Microsoft JhengHei UI"), sans-serif;
+}
+:root:lang(zh-CN) { --cjk-font: "Microsoft YaHei UI"; }
+:root:lang(ja) { --cjk-font: "Yu Gothic UI"; }
+:root:lang(ko) { --cjk-font: "Malgun Gothic"; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body {
+  overflow: hidden; user-select: none;
+  font: 15px/1.45 var(--ui-font);
+  scrollbar-width: thin; scrollbar-color: #8888 transparent;
+}
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
+input:focus-visible { outline: none; }
+
+.icon-btn {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none;
+  border-radius: 7px; color: var(--muted);
+}
+.icon-btn:hover, .icon-btn.on { background: var(--hover); color: var(--text); }
+.icon-btn.on { color: var(--accent); }
+
+.stat { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.field {
+  display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 10px; min-width: 0;
+  background: var(--raised); border: 1px solid transparent; border-radius: 7px; color: var(--muted);
+}
+.field:focus-within { border-color: var(--accent); }
+.field.bad { border-color: var(--off); }
+.field input { flex: 1; min-width: 0; width: 100%; background: none; border: 0; outline: 0; padding: 0; color: var(--text); }
+.field input::placeholder { color: var(--muted); opacity: .75; }
+
+/* Drawn behind the letters. Sharper and cheaper than stacked shadows. */
+.outlined { -webkit-text-stroke: calc(var(--outline-width) * 2px) var(--outline-color); paint-order: stroke fill; }
+
+.chat-text { font-family: var(--chat-font); font-size: var(--chat-size); }
+
+.options {
+  z-index: 40; width: var(--bits-floating-anchor-width); max-height: min(320px, var(--bits-floating-available-height));
+  display: flex; flex-direction: column; padding: 4px; border: 1px solid var(--line); border-radius: 9px; background: var(--raised);
+}
+.option {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 32px; padding: 0 9px;
+  border-radius: 6px; font-size: 14px; cursor: pointer; content-visibility: auto; contain-intrinsic-height: 32px;
+}
+.option[data-highlighted] { background: var(--hover); }
+.option[data-selected] { color: var(--accent); }
+.option > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.tip {
+  z-index: 50; max-width: 250px; padding: 5px 9px; border-radius: 6px;
+  background: #3a3a45; color: var(--text); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere;
+}
+
+.light { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.light.live { background: var(--live); }
+.light.off { background: var(--off); }
+.light.busy { background: var(--busy); }
