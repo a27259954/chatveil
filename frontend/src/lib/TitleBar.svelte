@@ -46,7 +46,7 @@
   {#if !editing}<span class="gap"></span>{/if}
   <nav>
     <IconButton icon={Users} label={t('chatters')} on={store.view === 'roster'} onclick={() => store.toggleView('roster')} />
-    <IconButton icon={Settings} label={t('settings')} on={store.view === 'settings'} onclick={() => store.toggleView('settings')} />
+    <IconButton icon={Settings} label={t('settings')} onclick={() => api('OpenSettings', '')} />
     <IconButton icon={Ghost} label={t('clickThroughKey', { key: prettyHotkey(store.config.hotkey) || t('noHotkey') })} onclick={() => store.vanish()} />
     <IconButton icon={X} label={t('hideToTray')} onclick={() => api('HideWindow')} />
   </nav>

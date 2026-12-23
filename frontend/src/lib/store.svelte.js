@@ -8,6 +8,7 @@ const KEEP_PAUSED = 600;  // more while the user has scrolled up
 
 class Store {
   config = $state.raw({});
+  offline = $state.raw({});      // overlay ID -> its page can't be reached
   status = $state('');
   rooms = $state.raw([]);
   known = $state.raw({});        // channel ID -> name and avatar; old messages need them after a Shared Chat
@@ -20,7 +21,9 @@ class Store {
   login = $state('');
   loginCode = $state('');
   loginError = $state('');
-  view = $state('chat');         // chat | roster | settings
+  view = $state('chat');         // chat | roster
+  previewing = $state(false);    // the look is being changed in the settings window
+  page = $state('');             // of the settings window
   now = $state(Date.now());
   reply = $state.raw(null);      // the message being replied to
   draft = $state('');
@@ -52,9 +55,10 @@ class Store {
     setLanguage(state.language);
   }
 
-  // Changes the window only. save() also stores it.
+  // Shows a change in both windows. save() also stores it.
   preview(change) {
     this.config = { ...this.config, ...change };
+    api('Preview', change);
   }
 
   theme = $derived(themeOf(this.config));
@@ -106,33 +110,45 @@ class Store {
     this.view = 'chat';
   }
 
+  // The settings window has saved a new config.
+  configured(state) {
+    // The backend then loads the messages again, with the other images.
+    if (this.#savedAnimated !== state.config.animatedEmotes) this.#reset();
+    this.apply(state);
+  }
+
   // Saves one at a time; changes made meanwhile go into the next round. The
   // config in the response is ignored, as it could undo what the user is changing.
   save(change) {
     this.preview(change);
     this.#dirty = true;
-    this.#saving ??= this.#flush().finally(() => { this.#saving = null; });
+    this.#saving ??= this.#try(() => this.#flush()).finally(() => { this.#saving = null; });
     return this.#saving;
   }
   #dirty = false;
   #saving = null;
+  #savedAnimated = false;
 
   async #flush() {
     while (this.#dirty) {
       this.#dirty = false;
-      const animated = this.#savedAnimated;
-      const state = await api('SaveConfig', this.config);
-      this.#applyStatus(state);
-      this.#savedAnimated = state.config.animatedEmotes;
-      if (animated !== this.#savedAnimated) this.#reset(); // the backend reconnects to switch images
+      this.#applyStatus(await api('SaveConfig', this.config));
     }
   }
-  #savedAnimated = false;
+
+  showOverlays(overlays) {
+    this.config = { ...this.config, overlays };
+  }
+
+  saveOverlays(overlays) {
+    this.showOverlays(overlays);
+    return this.#try(() => api('SaveOverlays', overlays));
+  }
 
   vanish() {
     // Without a shortcut only the tray menu could bring the window back.
     if (this.hotkeyOk && this.config.hotkey) api('ToggleVanish');
-    else this.view = 'settings';
+    else api('OpenSettings', 'general');
   }
 
   notify(toast) {
@@ -196,7 +212,21 @@ class Store {
 
 export const store = new Store();
 
-export async function start() {
+export async function start(settings) {
+  Events.On('auth', (e) => {
+    store.login = e.data.login ?? '';
+    store.loginError = e.data.error ?? '';
+    store.loginCode = '';
+  });
+  if (settings) {
+    store.page = location.hash.split('/')[1] ?? '';
+    Events.On('page', (e) => { store.page = e.data; });
+    Events.On('overlay', (e) => { store.offline = { ...store.offline, [e.data.id]: e.data.offline }; });
+    store.apply(await api('State'));
+    store.offline = Object.fromEntries((await api('OfflineOverlays')).map((id) => [id, true]));
+    return;
+  }
+
   // Wails only reacts within 5 pixels of the window edge, which is hard to hit.
   // It replaces the flags after the page has loaded, so set them on every move,
   // before Wails looks at them.
@@ -215,11 +245,9 @@ export async function start() {
       store.pinned = true;
     }
   });
-  Events.On('auth', (e) => {
-    store.login = e.data.login ?? '';
-    store.loginError = e.data.error ?? '';
-    store.loginCode = '';
-  });
+  Events.On('config', (e) => store.configured(e.data));
+  Events.On('preview', (e) => { store.config = { ...store.config, ...e.data }; });
+  Events.On('previewing', (e) => { store.previewing = e.data; });
   const state = await api('Ready');
   store.apply(state);
   store.status = state.status;

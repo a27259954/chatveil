@@ -15,7 +15,7 @@
 
 English · [繁體中文](docs/README.zh-TW.md)
 
-<img src="docs/assets/overview-en.png" width="860" alt="Chatveil as a normal window on the left, and see-through over a game on the right">
+<img src="docs/assets/overview-en.png" width="860" alt="Chatveil as a normal window on the left, and see-through over a game on the right, with a subscription alert between them">
 
 </div>
 
@@ -30,6 +30,7 @@ Chatveil is a single `Chatveil.exe` that keeps Twitch chat on top of your game. 
 - [Quick start](#quick-start)
 - [Logging in](#logging-in)
 - [Shared Chat](#shared-chat)
+- [Alert overlays](#alert-overlays)
 - [Performance](#performance)
 - [How it works](#how-it-works)
 - [FAQ](#faq)
@@ -46,13 +47,13 @@ Chatveil is a single `Chatveil.exe` that keeps Twitch chat on top of your game. 
 | 👥 **Chatter list** | Searchable, with the broadcaster, moderators, VIPs and everyone who has written something marked. |
 | 🔨 **Moderation** | Right-click a message to reply, delete, time out or ban, with undo. Only in channels that you own or moderate. |
 | 😀 **Emotes and badges** | Twitch, BTTV, FFZ and 7TV, including those of the other channels in a Shared Chat. |
-| 🎨 **Your look** | Font, size, colors, outline, spacing and background strength, previewed on your real desktop while you change them. |
+| 🔔 **Alert overlays** | The alert box or goals that your viewers see, on top of your game, in as many layers as you like. They snap into place, and each has its own volume. Works with the browser source URLs of Streamlabs, StreamElements and Twitch, among others. |
+| 🎨 **Your look** | Font, size, colors, outline, spacing and background strength, in a settings window of its own. The chat window previews every change. |
 | 🌐 **Localized** | English, 简体中文, 繁體中文, Español, 日本語, 한국어. Follows the Windows display language, or pick one in the settings. |
 
 <p align="center">
-<img src="docs/assets/moderation-en.png" width="300" alt="Right-click menu with reply, delete, time out and ban">
-&nbsp;&nbsp;
-<img src="docs/assets/settings-en.png" width="300" alt="Settings with a live preview over the desktop">
+<img src="docs/assets/moderation-en.png" width="282" alt="Right-click menu with reply, delete, time out and ban">
+<img src="docs/assets/settings-en.png" width="541" alt="Settings window with a list of alert overlays">
 </p>
 
 ## Requirements
@@ -66,7 +67,7 @@ Chatveil is a single `Chatveil.exe` that keeps Twitch chat on top of your game. 
 2. **Enter a channel**, as a name or a twitch.tv link. No account is needed.
 3. Put the window where you want it and press `Ctrl+Shift+F8`. Press it again to get the window back.
 
-Closing the window hides it in the tray. Right-click the tray icon to show it, toggle click-through or quit.
+Closing the window hides it in the tray. Right-click the tray icon to show it, toggle click-through, open the settings or quit.
 
 ## Logging in
 
@@ -93,6 +94,20 @@ Twitch decides how far an action reaches while chats are combined:
 
 Twitch has no public API to start or accept a *Drop In*, so do that on Twitch or in OBS.
 
+## Alert overlays
+
+1. Copy the URL that you use as **browser source in OBS**, and add it in the settings under *Alert overlays*. You can add as many as you like, and paste several at once.
+2. While the details of a layer are open, drag its frame on the screen to where you want the alerts. It snaps to the screen edges and center, and to other layers. Close the details, and the mouse passes through it again.
+3. Send a test alert from the website of the provider.
+
+- Overlays are layers: the first one in the list is in front. Give them names to tell them apart, and open several to line them up.
+- The page keeps its *page width* and is scaled to the window, like a browser source in OBS.
+- Each overlay has its own volume. It starts at 0: if OBS records your desktop sound, viewers would hear the alert twice.
+- *Hide from capture* leaves the alerts out of screen captures, so viewers don't see them twice either.
+- Overlays work without a channel or a login, and stay when you hide the chat window.
+
+Treat these URLs like passwords. Chatveil only shows the harmless part of them, and keeps the pages away from its own functions and your login.
+
 ## Performance
 
 Chatveil is built to stay out of the game's way:
@@ -102,7 +117,9 @@ Chatveil is built to stay out of the game's way:
 - Nothing is drawn while the window is hidden, and the chatter list is only fetched while it is open.
 - The program runs at a lower priority than the game.
 
-Animated emotes cost the most by far. If a game needs everything your graphics card has, turn them off in the settings.
+Every alert overlay is a web page of its own, and costs what that page costs. Turn off the ones you don't need.
+
+Apart from that, animated emotes cost the most by far. If a game needs everything your graphics card has, turn them off in the settings.
 
 ## How it works
 
@@ -122,7 +139,8 @@ flowchart LR
 | `internal/config` | Settings in `%APPDATA%\chatveil\config.json`. |
 | `internal/lang` | Language resolution and tray strings. |
 | `internal/hotkey`, `internal/fonts` | Global shortcut and installed fonts. |
-| `app.go`, `window.go`, `tray.go` | The API used by the UI, the window and the tray menu. |
+| `overlay.go`, `overlay.js`, `snap.go` | Alert overlays: their windows, the script for scaling and volume, and snapping. |
+| `app.go`, `window.go`, `settings.go`, `tray.go` | The API used by the UI, the chat and settings windows, and the tray menu. |
 | `frontend/` | Svelte 5 with [Bits UI](https://bits-ui.com) and plain CSS. Strings are in `src/lib/i18n/locales.js`. |
 
 ## FAQ

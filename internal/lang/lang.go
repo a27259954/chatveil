@@ -48,15 +48,15 @@ func match(tag string) string {
 }
 
 // Tray holds the tray menu labels.
-type Tray struct{ Toggle, ClickThrough, Center, Quit string }
+type Tray struct{ Toggle, ClickThrough, Center, Settings, Quit string }
 
 var tray = map[string]Tray{
-	"en":    {"Show / hide", "Toggle click-through", "Center on screen", "Quit"},
-	"zh-CN": {"显示 / 隐藏", "切换鼠标穿透", "移到屏幕中央", "退出"},
-	"zh-TW": {"顯示 / 隱藏", "切換滑鼠穿透", "移到螢幕中央", "結束"},
-	"es":    {"Mostrar / ocultar", "Activar o desactivar clic a través", "Centrar en la pantalla", "Salir"},
-	"ja":    {"表示 / 非表示", "クリック透過の切り替え", "画面中央に移動", "終了"},
-	"ko":    {"표시 / 숨기기", "클릭 통과 전환", "화면 가운데로 이동", "종료"},
+	"en":    {"Show / hide", "Toggle click-through", "Center on screen", "Settings", "Quit"},
+	"zh-CN": {"显示 / 隐藏", "切换鼠标穿透", "移到屏幕中央", "设置", "退出"},
+	"zh-TW": {"顯示 / 隱藏", "切換滑鼠穿透", "移到螢幕中央", "設定", "結束"},
+	"es":    {"Mostrar / ocultar", "Activar o desactivar clic a través", "Centrar en la pantalla", "Ajustes", "Salir"},
+	"ja":    {"表示 / 非表示", "クリック透過の切り替え", "画面中央に移動", "設定", "終了"},
+	"ko":    {"표시 / 숨기기", "클릭 통과 전환", "화면 가운데로 이동", "설정", "종료"},
 }
 
 // TrayLabels returns the tray menu labels for a resolved language.

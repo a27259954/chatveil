@@ -27,6 +27,7 @@ func (a *App) updateTray(language string) {
 	add(labels.Toggle, a.ToggleWindow)
 	add(labels.ClickThrough, a.ToggleVanish)
 	add(labels.Center, a.CenterWindow)
+	add(labels.Settings, func() { a.OpenSettings("") })
 	menu.AddSeparator()
 	add(labels.Quit, a.app.Quit)
 	a.tray.SetMenu(menu)

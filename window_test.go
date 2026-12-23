@@ -55,3 +55,19 @@ func TestCenterIn(t *testing.T) {
 		t.Errorf("got %d, %d", x, y)
 	}
 }
+
+func TestBeside(t *testing.T) {
+	area := application.Rect{Width: 1920, Height: 1040}
+	for _, c := range []struct {
+		chat application.Rect
+		x, y int
+	}{
+		{application.Rect{X: 60, Y: 60, Width: 400, Height: 640}, 472, 60},      // room on the right
+		{application.Rect{X: 1500, Y: 60, Width: 400, Height: 640}, 708, 60},    // on the left
+		{application.Rect{X: 300, Y: 900, Width: 1300, Height: 100}, 1140, 440}, // on neither side
+	} {
+		if x, y := beside(c.chat, area, 780, 600); x != c.x || y != c.y {
+			t.Errorf("beside(%+v) = %d,%d, want %d,%d", c.chat, x, y, c.x, c.y)
+		}
+	}
+}

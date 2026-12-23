@@ -52,12 +52,17 @@ func main() {
 		Name:     "Chatveil",
 		Icon:     icon,
 		Services: []application.Service{application.NewService(svc)},
-		Assets:   application.AssetOptions{Handler: application.BundledAssetFileServer(assets), DisableLogging: true},
+		Assets:   application.AssetOptions{Handler: application.BundledAssetFileServer(assets), Middleware: ownPagesOnly, DisableLogging: true},
 		SingleInstance: &application.SingleInstanceOptions{
 			UniqueID:               "chatveil-overlay",
 			OnSecondInstanceLaunch: func(application.SecondInstanceData) { svc.ShowWindow() },
 		},
-		Windows: application.WindowsOptions{WebviewUserDataPath: filepath.Join(cache, "chatveil", "webview")},
+		Windows: application.WindowsOptions{
+			WebviewUserDataPath: filepath.Join(cache, "chatveil", "webview"),
+			WndProcInterceptor:  svc.snap.intercept,
+			// Nobody clicks into an overlay, which browsers ask for before they play sound.
+			AdditionalBrowserArgs: []string{"--autoplay-policy=no-user-gesture-required"},
+		},
 	})
 
 	size := windowRect(cfg.Window)

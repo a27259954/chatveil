@@ -1,7 +1,6 @@
 <script>
-  // The window itself is transparent, so this shows the real desktop or game
-  // behind it, exactly as in click-through mode.
-  import Message from '../chat/Message.svelte';
+  // Shown while the look is being changed and there are no real messages.
+  import Message from './Message.svelte';
   import { t } from '../i18n/i18n.svelte.js';
 
   const at = Date.now();
@@ -19,5 +18,5 @@
 </section>
 
 <style>
-  section { flex: none; max-height: 38vh; padding: 8px 0; overflow: hidden; pointer-events: none; background: color-mix(in srgb, var(--bg) var(--depth), transparent); }
+  section { padding: 8px 0; overflow: hidden; pointer-events: none; }
 </style>

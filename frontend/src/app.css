@@ -1,10 +1,10 @@
 /* No animations, blurs or large shadows: they cost graphics time that belongs to
    the game. */
 
-/* .app has the user's colors. .fixed (the settings page) keeps the defaults, so
-   that it stays readable whatever they are. */
-:root, .fixed { --bg: #141418; --text: #ededf0; color-scheme: dark; }
-:root, .app, .fixed {
+/* .app has the user's colors. The settings window keeps the defaults, so that it
+   stays readable whatever they are. */
+:root { --bg: #141418; --text: #ededf0; color-scheme: dark; }
+:root, .app {
   --raised: color-mix(in srgb, var(--text) 9%, var(--bg));
   --hover: color-mix(in srgb, var(--text) 15%, var(--bg));
   --line: color-mix(in srgb, var(--text) 13%, var(--bg));
@@ -39,6 +39,11 @@ input:focus-visible { outline: none; }
 }
 .icon-btn:hover, .icon-btn.on { background: var(--hover); color: var(--text); }
 .icon-btn.on { color: var(--accent); }
+
+.button { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; flex: none; border-radius: 7px; background: var(--raised); color: var(--text); font-size: 14px; font-weight: 400; }
+.button:hover { background: var(--hover); }
+.button.primary { background: var(--accent); color: #17171c; font-weight: 600; }
+.button.danger { color: var(--off); }
 
 .stat { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 

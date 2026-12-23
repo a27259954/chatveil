@@ -24,6 +24,6 @@
 </Select.Root>
 
 <style>
-  :global(.select) { justify-content: space-between; width: 180px; }
+  :global(.select) { justify-content: space-between; width: 100%; }
   :global(.select span) { color: var(--text); }
 </style>

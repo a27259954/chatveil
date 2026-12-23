@@ -60,8 +60,14 @@ func (a *App) CenterWindow() {
 // attach wires up the window once it has been created.
 func (a *App) attach(app *application.App, win *application.WebviewWindow) {
 	a.app, a.win = app, win
+	a.addOverlays()
 	var once sync.Once
-	win.OnWindowEvent(events.Common.WindowRuntimeReady, func(*application.WindowEvent) { once.Do(a.placeWindow) })
+	win.OnWindowEvent(events.Common.WindowRuntimeReady, func(*application.WindowEvent) {
+		once.Do(func() {
+			a.placeWindow()
+			a.overlays.apply(a.cfg.Overlays, a.cfg.HideFromCapture)
+		})
+	})
 	go func() {
 		a.mu.Lock()
 		defer a.mu.Unlock()

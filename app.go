@@ -29,6 +29,9 @@ type App struct {
 	tray         *application.SystemTray
 	trayLanguage string
 	auth         *twitch.Auth
+	overlays     *overlays
+	snap         snapper
+	settings     settingsWindow
 	path         string
 
 	mu       sync.Mutex
@@ -72,6 +75,13 @@ func (a *App) Ready() State {
 	defer a.mu.Unlock()
 	a.ready = true
 	a.scheduleFlush()
+	return a.state()
+}
+
+// State is what the settings window starts from.
+func (a *App) State() State {
+	a.mu.Lock()
+	defer a.mu.Unlock()
 	return a.state()
 }
 
@@ -144,9 +154,15 @@ func (a *App) scheduleFlush() {
 	})
 }
 
+// emit sends an event to Chatveil's own windows. Event.Emit would also send it
+// to the web pages in overlay windows. It only queues, so a.mu may be held.
 func (a *App) emit(name string, data any) {
-	if a.app != nil {
-		a.app.Event.Emit(name, data)
+	e := &application.CustomEvent{Name: name, Data: data}
+	if a.win != nil {
+		a.win.DispatchWailsEvent(e)
+	}
+	if win := a.settings.win.Load(); win != nil {
+		win.DispatchWailsEvent(e)
 	}
 }
 
@@ -195,7 +211,10 @@ func (a *App) Send(ctx context.Context, text, replyTo string) error {
 
 func (a *App) SaveConfig(next config.Config) (State, error) {
 	st, err := a.applyConfig(next)
-	a.updateTray(st.Language) // waits for the main thread, so a.mu must be free
+	// These wait for the main thread, so a.mu must be free.
+	a.updateTray(st.Language)
+	a.overlays.apply(st.Config.Overlays, st.Config.HideFromCapture)
+	a.emit("config", st)
 	return st, err
 }
 
@@ -203,7 +222,7 @@ func (a *App) applyConfig(next config.Config) (State, error) {
 	a.mu.Lock()
 	defer a.mu.Unlock()
 	next = next.Normalized()
-	next.Channel, next.Window = a.cfg.Channel, a.cfg.Window
+	next.Channel, next.Window, next.Overlays = a.cfg.Channel, a.cfg.Window, a.cfg.Overlays
 	prev := a.cfg
 	a.cfg = next
 

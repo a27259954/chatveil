@@ -66,7 +66,7 @@
 </Combobox.Root>
 
 <style>
-  .font { width: 220px; }
+  .font { width: 100%; }
   :global(.option .font-sample) { flex: none; color: var(--muted); font-size: 15px; }
   :global(.font-empty) { padding: 9px; color: var(--muted); font-size: 14px; }
 </style>
