@@ -4,8 +4,6 @@
 
 # Chatveil
 
-**Twitch chat over your game. See which channel every Shared Chat message comes from, and click straight through to the game.**
-
 [![CI](https://github.com/a27259954/chatveil/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/a27259954/chatveil/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/a27259954/chatveil?sort=semver)](https://github.com/a27259954/chatveil/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/a27259954/chatveil/total?color=blue)](https://github.com/a27259954/chatveil/releases)
@@ -21,7 +19,7 @@ English · [繁體中文](docs/README.zh-TW.md)
 
 ---
 
-Chatveil is a single `Chatveil.exe` that keeps Twitch chat on top of your game. When streamers combine their chats (Shared Chat, for example after a *Drop In*), every message carries the picture of the channel it was written in. One shortcut turns the window into a see-through overlay that the mouse passes through.
+Chatveil is a single `Chatveil.exe` that keeps Twitch chat on top of your game. One shortcut turns the window into a see-through overlay that the mouse passes through.
 
 ## Contents
 
