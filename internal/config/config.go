@@ -51,13 +51,16 @@ type Config struct {
 	Language string `json:"language"` // lang.Auto or a supported language
 
 	// Look
-	FontFamily   string  `json:"fontFamily"` // empty: system default
-	FontSize     int     `json:"fontSize"`
-	TextColor    string  `json:"textColor"`
-	BgColor      string  `json:"bgColor"`
-	OutlineColor string  `json:"outlineColor"`
-	OutlineWidth float64 `json:"outlineWidth"`
-	Spacing      int     `json:"spacing"`
+	FontFamily     string  `json:"fontFamily"` // empty: system default
+	FontSize       int     `json:"fontSize"`
+	TextColor      string  `json:"textColor"`
+	BgColor        string  `json:"bgColor"`
+	OutlineColor   string  `json:"outlineColor"`
+	OutlineWidth   float64 `json:"outlineWidth"`
+	OutlineOpacity int     `json:"outlineOpacity"` // in percent
+	ShadowColor    string  `json:"shadowColor"`
+	Shadow         int     `json:"shadow"` // in percent; 0: none
+	Spacing        int     `json:"spacing"`
 
 	// Messages
 	AnimatedEmotes bool `json:"animatedEmotes"`
@@ -97,6 +100,8 @@ func Default() Config {
 		BgColor:         "#141418",
 		OutlineColor:    "#000000",
 		OutlineWidth:    1,
+		OutlineOpacity:  100,
+		ShadowColor:     "#000000",
 		Spacing:         2,
 		Opacity:         25,
 		ShowTimestamps:  true,
@@ -147,7 +152,7 @@ func (c Config) Normalized() Config {
 	for _, p := range []struct {
 		value    *string
 		fallback string
-	}{{&c.TextColor, def.TextColor}, {&c.BgColor, def.BgColor}, {&c.OutlineColor, def.OutlineColor}} {
+	}{{&c.TextColor, def.TextColor}, {&c.BgColor, def.BgColor}, {&c.OutlineColor, def.OutlineColor}, {&c.ShadowColor, def.ShadowColor}} {
 		if !validColor.MatchString(*p.value) {
 			*p.value = p.fallback
 		}
@@ -156,6 +161,8 @@ func (c Config) Normalized() Config {
 		c.Language = def.Language
 	}
 	c.OutlineWidth = min(max(c.OutlineWidth, 0), 3)
+	c.OutlineOpacity = min(max(c.OutlineOpacity, 0), 100)
+	c.Shadow = min(max(c.Shadow, 0), 100)
 	c.Spacing = min(max(c.Spacing, 0), 16)
 	c.FontSize = min(max(c.FontSize, 10), 40)
 	c.Opacity = min(max(c.Opacity, 0), 100)

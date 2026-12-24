@@ -57,7 +57,7 @@ input:focus-visible { outline: none; }
 .field input::placeholder { color: var(--muted); opacity: .75; }
 
 /* Drawn behind the letters. Sharper and cheaper than stacked shadows. */
-.outlined { -webkit-text-stroke: calc(var(--outline-width) * 2px) var(--outline-color); paint-order: stroke fill; }
+.outlined { -webkit-text-stroke: calc(var(--outline-width) * 2px) var(--outline-color); paint-order: stroke fill; text-shadow: var(--shadow); }
 
 .chat-text { font-family: var(--chat-font); font-size: var(--chat-size); }
 

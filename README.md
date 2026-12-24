@@ -46,12 +46,12 @@ Chatveil is a single `Chatveil.exe` that keeps Twitch chat on top of your game. 
 | 🔨 **Moderation** | Right-click a message to reply, delete, time out or ban, with undo. Only in channels that you own or moderate. |
 | 😀 **Emotes and badges** | Twitch, BTTV, FFZ and 7TV, including those of the other channels in a Shared Chat. |
 | 🔔 **Alert overlays** | The alert box or goals that your viewers see, on top of your game, in as many layers as you like. They snap into place, and each has its own volume. Works with the browser source URLs of Streamlabs, StreamElements and Twitch, among others. |
-| 🎨 **Your look** | Font, size, colors, outline, spacing and background strength, in a settings window of its own. The chat window previews every change. |
+| 🎨 **Your look** | Font, size, spacing, and the color and strength of outline, shadow and background, in a settings window of its own. The chat window previews every change. |
 | 🌐 **Localized** | English, 简体中文, 繁體中文, Español, 日本語, 한국어. Follows the Windows display language, or pick one in the settings. |
 
 <p align="center">
 <img src="docs/assets/moderation-en.png" width="282" alt="Right-click menu with reply, delete, time out and ban">
-<img src="docs/assets/settings-en.png" width="541" alt="Settings window with a list of alert overlays">
+<img src="docs/assets/settings-en.png" width="541" alt="Settings window with font, size, colors, outline, shadow and background">
 </p>
 
 ## Requirements
@@ -93,6 +93,10 @@ Twitch decides how far an action reaches while chats are combined:
 Twitch has no public API to start or accept a *Drop In*, so do that on Twitch or in OBS.
 
 ## Alert overlays
+
+<p align="center">
+<img src="docs/assets/overlays-en.png" width="620" alt="Alert overlays as a list of layers, one of them open with its name, URL, volume and page width">
+</p>
 
 1. Copy the URL that you use as **browser source in OBS**, and add it in the settings under *Alert overlays*. You can add as many as you like, and paste several at once.
 2. While the details of a layer are open, drag its frame on the screen to where you want the alerts. It snaps to the screen edges and center, and to other layers. Close the details, and the mouse passes through it again.

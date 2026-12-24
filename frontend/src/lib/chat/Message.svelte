@@ -39,6 +39,6 @@
   b { font-weight: 600; margin-right: 3px; color: oklch(from var(--user, var(--accent)) clamp(var(--name-min), l, var(--name-max)) c h); }
   .action .text { font-style: italic; }
   .src { --size: 1.25em; margin: 0 7px 0 2px; }
-  .event { display: inline-block; padding: 0 6px; margin-right: 3px; border-radius: 4px; font-size: .78em; font-weight: 600; background: var(--accent); color: #15151a; -webkit-text-stroke: 0; }
+  .event { display: inline-block; padding: 0 6px; margin-right: 3px; border-radius: 4px; font-size: .78em; font-weight: 600; background: var(--accent); color: #15151a; -webkit-text-stroke: 0; text-shadow: none; }
   .notice { margin: 3px 8px; padding: 5px 8px; border-radius: 7px; background: #a78bfa24; }
 </style>

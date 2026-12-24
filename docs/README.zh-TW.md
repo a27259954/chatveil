@@ -23,12 +23,12 @@ Chatveil 是單一執行檔 `Chatveil.exe`，讓 Twitch 聊天室一直顯示在
 - **管理聊天室**：對訊息按右鍵即可回覆、刪除、禁言或封鎖，禁言與封鎖可以復原。只限自己或擔任管理員的頻道。
 - **表情與徽章**：支援 Twitch、BTTV、FFZ、7TV，共享對象的專屬表情與徽章也會顯示。
 - **通知浮層**：把觀眾看到的通知框或目標顯示在遊戲上，可以疊加多層、自動吸附對齊、各自調音量。支援 Streamlabs、StreamElements、Twitch 等的瀏覽器來源網址。
-- **自訂外觀**：字型、大小、顏色、外框、間距與背景濃度，在獨立的設定視窗調整，聊天視窗會直接顯示效果。
+- **自訂外觀**：字型、大小、間距，以及外框、陰影和背景的顏色與濃度，在獨立的設定視窗調整，聊天視窗會直接顯示效果。
 - **多國語言**：English、简体中文、繁體中文、Español、日本語、한국어。預設跟隨 Windows 顯示語言，也可以在設定裡切換。
 
 <p align="center">
 <img src="assets/moderation-zh-TW.png" width="282" alt="右鍵選單：回覆、刪除、禁言、封鎖">
-<img src="assets/settings-zh-TW.png" width="541" alt="設定視窗中的通知浮層圖層清單">
+<img src="assets/settings-zh-TW.png" width="541" alt="設定視窗：字型、大小、顏色、外框、陰影與背景">
 </p>
 
 ## 需求
@@ -70,6 +70,10 @@ Chatveil 是單一執行檔 `Chatveil.exe`，讓 Twitch 聊天室一直顯示在
 Twitch 沒有公開發起或接受敲門的 API，請在 Twitch 或 OBS 上操作。
 
 ## 通知浮層
+
+<p align="center">
+<img src="assets/overlays-zh-TW.png" width="620" alt="通知浮層的圖層清單，其中一層打開名稱、網址、音量與頁面寬度">
+</p>
 
 1. 複製你在 **OBS 瀏覽器來源**使用的網址，到設定的「通知浮層」新增。數量不限，也可以一次貼上多個。
 2. 圖層的詳細設定打開時，可以直接在螢幕上拖曳外框，靠近螢幕邊緣、中央或其他圖層時會自動吸附。收起詳細設定後，滑鼠就會直接穿透。

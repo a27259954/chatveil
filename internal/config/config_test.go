@@ -9,7 +9,7 @@ import (
 
 func TestLoadKeepsOldSettingsAndFillsNewOnes(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "config.json")
-	old := `{"channel":"foo","fontSize":20,"textColor":"red;}","language":"xx","outlineWidth":99,"window":{"width":602,"height":1034}}`
+	old := `{"channel":"foo","fontSize":20,"textColor":"red;}","language":"xx","outlineWidth":99,"shadow":999,"shadowColor":"red","window":{"width":602,"height":1034}}`
 	if err := os.WriteFile(path, []byte(old), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -17,10 +17,10 @@ func TestLoadKeepsOldSettingsAndFillsNewOnes(t *testing.T) {
 	if c.Channel != "foo" || c.FontSize != 20 || c.Window.Width != 602 {
 		t.Fatalf("old values lost: %+v", c)
 	}
-	if !c.ShowName || !c.ShowBadges || c.BgColor != Default().BgColor || c.Language != "auto" {
+	if !c.ShowName || !c.ShowBadges || c.BgColor != Default().BgColor || c.OutlineOpacity != 100 || c.Language != "auto" {
 		t.Fatalf("new fields not defaulted: %+v", c)
 	}
-	if c.TextColor != Default().TextColor || c.OutlineWidth != 3 {
+	if c.TextColor != Default().TextColor || c.OutlineWidth != 3 || c.Shadow != 100 || c.ShadowColor != "#000000" {
 		t.Fatalf("bad values not normalized: %+v", c)
 	}
 	if err := Save(path, c); err != nil || !reflect.DeepEqual(Load(path), c) {

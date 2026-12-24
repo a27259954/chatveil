@@ -1,7 +1,9 @@
 <script>
   import ALargeSmall from '@lucide/svelte/icons/a-large-small';
   import Baseline from '@lucide/svelte/icons/baseline';
+  import Blend from '@lucide/svelte/icons/blend';
   import Contrast from '@lucide/svelte/icons/contrast';
+  import Layers2 from '@lucide/svelte/icons/layers-2';
   import PaintBucket from '@lucide/svelte/icons/paint-bucket';
   import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
   import SquareDashed from '@lucide/svelte/icons/square-dashed';
@@ -17,7 +19,7 @@
   import { t } from '../i18n/i18n.svelte.js';
   import { store } from '../store.svelte.js';
 
-  const KEYS = ['fontFamily', 'fontSize', 'textColor', 'bgColor', 'outlineColor', 'outlineWidth', 'spacing', 'opacity'];
+  const KEYS = ['fontFamily', 'fontSize', 'textColor', 'bgColor', 'outlineColor', 'outlineWidth', 'outlineOpacity', 'shadowColor', 'shadow', 'spacing', 'opacity'];
 
   // The chat window shows the look over the real desktop or game meanwhile.
   onMount(() => {
@@ -44,6 +46,8 @@
 <Row icon={UnfoldVertical} label={t('spacing')}>{@render slide('spacing', t('spacing'), 0, 16)}</Row>
 <Row icon={Baseline} label={t('textColor')}>{@render color('textColor')}</Row>
 <Row icon={SquareDashed} label={t('outline')}>{@render color('outlineColor')}{@render slide('outlineWidth', t('outlineWidth'), 0, 3, 0.5)}</Row>
+<Row icon={Blend} label={t('outlineOpacity')}>{@render slide('outlineOpacity', t('outlineOpacity'), 0, 100, 5, '%')}</Row>
+<Row icon={Layers2} label={t('shadow')}>{@render color('shadowColor')}{@render slide('shadow', t('shadowStrength'), 0, 100, 5, '%')}</Row>
 
 <h2>{t('background')}</h2>
 <Row icon={PaintBucket} label={t('bgColor')}>{@render color('bgColor')}</Row>
